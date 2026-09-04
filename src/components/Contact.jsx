@@ -1,8 +1,7 @@
 import { useState } from "react";
 import Reveal from "./Reveal";
+import { EMAIL, gmailComposeUrl } from "../utils/email";
 import "./Contact.css";
-
-const EMAIL = "m.n.vignesh2004@gmail.com";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -14,17 +13,12 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio contact from ${form.name}`);
-    const body = encodeURIComponent(
-      `${form.message}\n\n— ${form.name} (${form.email})`
-    );
+    const subject = `Portfolio contact from ${form.name}`;
+    const body = `${form.message}\n\n— ${form.name} (${form.email})`;
     // Opens Gmail's web compose window directly — this works even when the
     // visitor's device/browser has no default mail app configured, which is
     // the most common reason a plain mailto: link appears to "do nothing".
-    window.open(
-      `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${subject}&body=${body}`,
-      "_blank"
-    );
+    window.open(gmailComposeUrl({ subject, body }), "_blank");
   };
 
   const handleCopyEmail = async () => {
@@ -42,7 +36,7 @@ export default function Contact() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <p className="eyebrow">./contact --init</p>
+            <p className="eyebrow">Contact</p>
             <h2 className="section-title">
               Get in <span className="accent">touch</span>
             </h2>
@@ -63,7 +57,9 @@ export default function Contact() {
                 <div>
                   <div className="contact__label">Email</div>
                   <a
-                    href="mailto:m.n.vignesh2004@gmail.com"
+                    href={gmailComposeUrl()}
+                    target="_blank"
+                    rel="noopener"
                     className="contact__value"
                   >
                     m.n.vignesh2004@gmail.com

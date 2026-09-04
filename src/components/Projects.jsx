@@ -12,7 +12,7 @@ export default function Projects() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <p className="eyebrow">ls projects/</p>
+            <p className="eyebrow">Projects</p>
             <h2 className="section-title">
               Featured <span className="accent">work</span>
             </h2>

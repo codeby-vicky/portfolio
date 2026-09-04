@@ -31,7 +31,7 @@ export default function Education() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <p className="eyebrow">ls -la education/</p>
+            <p className="eyebrow">Education</p>
             <h2 className="section-title">
               My <span className="accent">education</span>
             </h2>

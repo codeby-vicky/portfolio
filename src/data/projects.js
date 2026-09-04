@@ -12,6 +12,22 @@
 // nothing unverified gets shown (see standing never-fabricate rule).
 export const projects = [
   {
+    id: "dina-vasool",
+    name: "Dina Vasool ",
+    badge: "Java · Spring Boot · React Native",
+    icon: "fa-solid fa-hand-holding-dollar",
+    accent: "teal",
+    category: "professional",
+    description:
+      "Full daily-collection and microfinance tracking system, built solo end-to-end — Android app, backend API, database design, and cloud deployment.",
+    detail:
+      "Replaces a paper ledger with a mobile app handling loan disbursement, daily payment collection, and automated end-of-day accounting. Multi-tenant architecture keeps each business's data fully isolated, with a server-side scheduled job auto-closing the day's accounts every night and CSV export that correctly handles Tamil text.",
+    tags: ["Java 21", "Spring Boot 3.5", "Spring Security", "JWT", "PostgreSQL", "React Native", "Expo", "Docker", "Render"],
+    github: "",
+    live: "https://dina-vasool.onrender.com",
+    featured: true,
+  },
+  {
     id: "nexora",
     name: "Nexora",
     badge: "Java · Spring Boot",

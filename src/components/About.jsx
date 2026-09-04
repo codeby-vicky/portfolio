@@ -34,7 +34,7 @@ export default function About() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <p className="eyebrow">whoami</p>
+            <p className="eyebrow">About Me</p>
             <h2 className="section-title">
               About <span className="accent">me</span>
             </h2>

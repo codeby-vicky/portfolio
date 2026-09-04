@@ -30,7 +30,7 @@ export default function Experience() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <p className="eyebrow">cat experience.log</p>
+            <p className="eyebrow">Experience</p>
             <h2 className="section-title">
               Work <span className="accent">experience</span>
             </h2>

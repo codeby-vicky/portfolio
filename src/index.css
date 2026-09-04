@@ -130,13 +130,12 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--teal);
   margin-bottom: 14px;
-}
-.eyebrow::before {
-  content: "$";
-  color: var(--text-faint);
 }
 
 .section-title {
@@ -184,7 +183,7 @@ h1, h2, h3, h4 {
   color: #f5f4f0;
 }
 .btn-primary:hover {
-  background: #f0b158;
+  background: #808fe0;
 }
 .btn-outline {
   border-color: var(--border);

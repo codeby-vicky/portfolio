@@ -1,3 +1,4 @@
+import { gmailComposeUrl } from "../utils/email";
 import "./Footer.css";
 
 export default function Footer() {
@@ -16,7 +17,7 @@ export default function Footer() {
           <a href="https://www.linkedin.com/in/vignesh-m-n-2k4" target="_blank" rel="noopener" aria-label="LinkedIn">
             <i className="fa-brands fa-linkedin-in"></i>
           </a>
-          <a href="mailto:m.n.vignesh2004@gmail.com" aria-label="Email">
+          <a href={gmailComposeUrl()} target="_blank" rel="noopener" aria-label="Email">
             <i className="fa-solid fa-envelope"></i>
           </a>
         </div>

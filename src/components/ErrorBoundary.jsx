@@ -31,7 +31,7 @@ export default class ErrorBoundary extends Component {
           }}
         >
           <div style={{ maxWidth: 640 }}>
-            <h1 style={{ color: "#e8a33d", fontSize: "1.3rem", marginBottom: 16 }}>
+            <h1 style={{ color: "#6c7bd9", fontSize: "1.3rem", marginBottom: 16 }}>
               Something broke while rendering the page
             </h1>
             <p style={{ color: "#8a8f98", marginBottom: 16, lineHeight: 1.6 }}>

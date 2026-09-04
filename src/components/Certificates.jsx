@@ -12,7 +12,7 @@ export default function Certificates() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <p className="eyebrow">cat certifications.log</p>
+            <p className="eyebrow">Certifications</p>
             <h2 className="section-title">
               Certifications <span className="accent">& learning</span>
             </h2>

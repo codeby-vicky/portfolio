@@ -8,7 +8,7 @@ export default function Skills() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <p className="eyebrow">cat skills.json</p>
+            <p className="eyebrow">Skills & Tools</p>
             <h2 className="section-title">
               Technical <span className="accent">skills</span>
             </h2>

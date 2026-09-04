@@ -32,14 +32,16 @@ export default function ProjectCard({ project }) {
             <i className="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
           </a>
         )}
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noopener"
-          className="btn btn-outline project-card__code"
-        >
-          <i className="fa-brands fa-github"></i> Code
-        </a>
+        {project.github && (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener"
+            className="btn btn-outline project-card__code"
+          >
+            <i className="fa-brands fa-github"></i> Code
+          </a>
+        )}
       </div>
     </div>
   );

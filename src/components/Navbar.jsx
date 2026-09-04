@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { gmailComposeUrl } from "../utils/email";
 import "./Navbar.css";
 
 const LINKS = [
@@ -70,7 +71,9 @@ export default function Navbar() {
         </ul>
 
         <a
-          href="mailto:m.n.vignesh2004@gmail.com"
+          href={gmailComposeUrl({ subject: "Let's talk — portfolio contact" })}
+          target="_blank"
+          rel="noopener"
           className="btn btn-primary navbar__cta"
         >
           hire_me()
