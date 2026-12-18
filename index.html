@@ -1,19 +1,36 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/public/profile-logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vignesh M N | Full Stack Developer & AI Engineer</title>
-    <meta
-      name="description"
-      content="Vignesh M N — Full Stack Developer & AI Engineer. B.Tech IT graduate (2026) specializing in backend engineering, AI-driven applications, and scalable system development."
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2"
     />
-    <meta
-      name="keywords"
-      content="Vignesh M N, Full Stack Developer, AI Engineer, Software Developer, Portfolio, Java, Spring Boot, Python, Flask, React"
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
     />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2"
+    />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "light")
+          document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
