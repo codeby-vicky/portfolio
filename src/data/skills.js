@@ -1,71 +1,58 @@
-// Skill data. C# removed (was previously listed but never confirmed —
-// not part of any established skill set). Spring Boot, JavaScript, and
-// React.js reflect confirmed current skills.
+import {
+  Blocks,
+  Braces,
+  Server,
+  PanelsTopLeft,
+  Database,
+  BrainCircuit,
+  Wrench,
+  CodeXml,
+} from "lucide-react";
 export const skillCategories = [
   {
-    title: "Programming Languages",
-    icon: "fa-solid fa-code",
-    accent: "amber",
+    title: "Enterprise ERP",
+    icon: Blocks,
+    learning: true,
+    skills: ["Sage X3", "ERP development", "ERP customization"],
+  },
+  { title: "Programming", icon: Braces, skills: ["Java", "Python", "JavaScript", "SQL"] },
+  {
+    title: "Backend",
+    icon: Server,
+    skills: ["Spring Boot", "Flask", "REST APIs", "JWT authentication"],
+  },
+  {
+    title: "Frontend",
+    icon: PanelsTopLeft,
+    skills: ["HTML", "CSS", "JavaScript (DOM)", "React.js", "React Native"],
+  },
+  { title: "Databases", icon: Database, skills: ["PostgreSQL", "MySQL", "SQLite"] },
+  {
+    title: "AI & data",
+    icon: BrainCircuit,
     skills: [
-      { name: "Java", level: 88 },
-      { name: "Python", level: 92 },
-      { name: "JavaScript", level: 78 },
-      { name: "SQL", level: 82 },
+      "Generative AI",
+      "LLM integration (Ollama)",
+      "OCR",
+      "NLP",
+      "Computer vision (OpenCV, YOLOv8)",
+      "Document intelligence",
     ],
   },
   {
-    title: "Backend Development",
-    icon: "fa-solid fa-server",
-    accent: "teal",
-    skills: [
-      { name: "Spring Boot", level: 85 },
-      { name: "REST API Development", level: 90 },
-      { name: "Flask", level: 88 },
-      { name: "JWT Authentication", level: 82 },
-    ],
+    title: "Development tools",
+    icon: Wrench,
+    skills: ["Git", "GitHub", "Docker", "Android Studio", "MS Excel"],
   },
   {
-    title: "Frontend Development",
-    icon: "fa-solid fa-window-restore",
-    accent: "amber",
+    title: "Software engineering",
+    icon: CodeXml,
     skills: [
-      { name: "HTML / CSS", level: 85 },
-      { name: "JavaScript (DOM)", level: 78 },
-      { name: "React.js", level: 75 },
-    ],
-  },
-  {
-    title: "Database Technologies",
-    icon: "fa-solid fa-database",
-    accent: "teal",
-    skills: [
-      { name: "SQL", level: 85 },
-      { name: "MySQL", level: 80 },
-      { name: "SQLite", level: 85 },
-    ],
-  },
-  {
-    title: "Artificial Intelligence & Data",
-    icon: "fa-solid fa-brain",
-    accent: "amber",
-    skills: [
-      { name: "LLM Integration (Ollama)", level: 85 },
-      { name: "Generative AI Applications", level: 85 },
-      { name: "Computer Vision (OpenCV, YOLOv8)", level: 82 },
-      { name: "Document / OCR Processing", level: 88 },
-    ],
-  },
-  {
-    title: "Software Engineering",
-    icon: "fa-solid fa-microchip",
-    accent: "teal",
-    skills: [
-      { name: "Data Structures & Algorithms", level: 85 },
-      { name: "Object-Oriented Programming", level: 90 },
-      { name: "SDLC", level: 85 },
-      { name: "Debugging & Testing", level: 88 },
+      "Data structures & algorithms",
+      "Object-oriented programming",
+      "SDLC",
+      "Debugging",
+      "Testing",
     ],
   },
 ];
-
-export const tools = ["Git", "GitHub", "Android Studio", "MS Excel"];

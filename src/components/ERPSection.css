@@ -1,0 +1,42 @@
+.erp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 8%;
+}
+.erp-grid p {
+  font-size: clamp(1.08rem, 1.6vw, 1.36rem);
+  line-height: 1.7;
+}
+.topics h3,
+.topics div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.topics h3 {
+  font-size: 1.26rem;
+  margin-bottom: 12px;
+}
+.topics svg {
+  color: var(--accent);
+}
+.topics + .topics {
+  margin-top: 28px;
+}
+.topics div {
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 0.925rem;
+  border-top: 1px solid var(--border);
+}
+.topics span {
+  color: var(--cyan);
+  font: 0.75rem var(--mono);
+  text-align: right;
+}
+@media (max-width: 840px) {
+  .erp-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

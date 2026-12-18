@@ -1,81 +1,64 @@
-.exp-card {
-  padding: 34px;
+.timeline {
+  max-width: 1020px;
 }
-
-.exp-card__header {
-  display: flex;
-  gap: 18px;
-  margin-bottom: 22px;
-  align-items: flex-start;
-}
-.exp-card__icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 10px;
-  background: var(--amber-soft);
-  color: var(--amber);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  flex-shrink: 0;
-}
-.exp-card__header h3 {
-  font-size: 1.2rem;
-  margin-bottom: 6px;
-}
-.exp-card__company,
-.exp-card__period {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 2px;
-}
-
-.exp-card__desc {
-  color: var(--text-muted);
-  margin-bottom: 28px;
-  max-width: 720px;
-}
-
-.exp-card__grid {
+.timeline article {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
+  grid-template-columns: 28% 1fr;
+  position: relative;
+  border-left: 1px solid var(--line);
+  padding: 0 0 48px 36px;
+  margin-left: 10px;
 }
-
-.exp-contrib {
-  display: flex;
-  gap: 14px;
+.timeline article:last-child {
+  padding-bottom: 0;
 }
-.exp-contrib__icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: var(--teal-soft);
-  color: var(--teal);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+.timeline article:before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  left: -6.5px;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px var(--chip);
+}
+.timeline article:first-child:before {
+  background: var(--green);
+}
+.timeline article:first-child .mono {
+  color: var(--green);
+}
+.timeline strong {
+  display: block;
+  margin-top: 8px;
+  font-weight: 520;
+  color: var(--accent);
+}
+.timeline p {
+  margin: 16px 0;
+}
+.timeline .office {
   font-size: 0.9rem;
+  margin: 4px 0;
 }
-.exp-contrib h4 {
-  font-size: 0.95rem;
-  margin-bottom: 4px;
+summary {
+  color: var(--accent);
+  cursor: pointer;
+  padding-block: 12px;
 }
-.exp-contrib p {
-  color: var(--text-faint);
-  font-size: 0.86rem;
+details {
+  margin-top: 8px;
 }
-
-@media (max-width: 700px) {
-  .exp-card__grid {
-    grid-template-columns: 1fr;
+.timeline details p {
+  margin-top: 4px;
+}
+@media (max-width: 780px) {
+  .timeline article {
+    display: block;
+    padding-left: 20px;
   }
-  .exp-card {
-    padding: 24px;
+  .timeline .mono {
+    margin-bottom: 10px;
   }
 }

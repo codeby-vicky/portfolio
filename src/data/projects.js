@@ -1,28 +1,26 @@
-// Project data. Existing projects kept from the original site;
-// SentinelEye AI and Nexora added (previously missing). MedFlow AI removed
-// per confirmation (naming conflict with "MedTow AI" was never resolved
-// and the project is not being carried forward on the portfolio).
-//
-// `category`: "professional" projects are presented as the lead,
-// fresher-facing showcase (Nexora, HeisenParser, FormGen PRO);
-// everything else is grouped under "personal" projects.
-//
-// `live`: deployed demo URL. Left empty until real deployed links are
-// confirmed — the Live Demo button only renders when this is set, so
-// nothing unverified gets shown (see standing never-fabricate rule).
 export const projects = [
   {
     id: "dina-vasool",
-    name: "Dina Vasool ",
+    name: "Dina Vasool",
     badge: "Java · Spring Boot · React Native",
-    icon: "fa-solid fa-hand-holding-dollar",
-    accent: "teal",
-    category: "professional",
+    categories: ["Full Stack", "Mobile"],
+    contribution:
+      "I built the Android app, Spring Boot API and database, then deployed the service. I also automated the nightly close and added Tamil-compatible CSV exports.",
     description:
       "Full daily-collection and microfinance tracking system, built solo end-to-end — Android app, backend API, database design, and cloud deployment.",
     detail:
       "Replaces a paper ledger with a mobile app handling loan disbursement, daily payment collection, and automated end-of-day accounting. Multi-tenant architecture keeps each business's data fully isolated, with a server-side scheduled job auto-closing the day's accounts every night and CSV export that correctly handles Tamil text.",
-    tags: ["Java 21", "Spring Boot 3.5", "Spring Security", "JWT", "PostgreSQL", "React Native", "Expo", "Docker", "Render"],
+    tags: [
+      "Java 21",
+      "Spring Boot 3.5",
+      "Spring Security",
+      "JWT",
+      "PostgreSQL",
+      "React Native",
+      "Expo",
+      "Docker",
+      "Render",
+    ],
     github: "",
     live: "https://dina-vasool.onrender.com",
     featured: true,
@@ -31,9 +29,9 @@ export const projects = [
     id: "nexora",
     name: "Nexora",
     badge: "Java · Spring Boot",
-    icon: "fa-solid fa-diagram-project",
-    accent: "amber",
-    category: "professional",
+    categories: ["Developer Tools", "AI & ML"],
+    contribution:
+      "I connected the planning and chat tools to a local Gemma model through LM Studio and secured accounts with JWT.",
     description:
       "Offline AI-powered software engineering assistant that transforms requirements into structured project blueprints, with JWT-secured authentication and an integrated AI chat workspace.",
     detail:
@@ -47,9 +45,9 @@ export const projects = [
     id: "heisenparser",
     name: "HeisenParser",
     badge: "Dev Tooling · AST",
-    icon: "fa-solid fa-code-branch",
-    accent: "teal",
-    category: "professional",
+    categories: ["Developer Tools"],
+    contribution:
+      "I built the Python parser and interactive Electron.js tree view to let developers explore source code structure.",
     description:
       "Developer-focused code analysis tool that parses source code and generates an interactive Abstract Syntax Tree (AST) visualization.",
     detail:
@@ -63,9 +61,7 @@ export const projects = [
     id: "formgen-pro",
     name: "FormGen PRO",
     badge: "AI · Automation",
-    icon: "fa-solid fa-wand-magic-sparkles",
-    accent: "amber",
-    category: "professional",
+    categories: ["Full Stack", "AI & ML"],
     description:
       "AI-powered form generation platform built during a Full-Stack Python internship — a chatbot-based system that converts natural language prompts into structured digital forms.",
     detail:
@@ -73,15 +69,15 @@ export const projects = [
     tags: ["Python", "Flask", "Ollama", "LLM", "Automation"],
     github: "https://github.com/codeby-vicky/formzy",
     live: "",
-    featured: true,
+    featured: false,
   },
   {
     id: "dwie-ai",
     name: "DWIE AI",
     badge: "ML · Document Intelligence",
-    icon: "fa-solid fa-brain",
-    accent: "teal",
-    category: "personal",
+    categories: ["AI & ML"],
+    contribution:
+      "I combined document text extraction, retrieval and language-model reasoning in a single query pipeline.",
     description:
       "Hybrid Web and Document Intelligence Engine that processes structured and unstructured documents using OCR, NLP, and machine learning to extract information and enable intelligent querying.",
     detail:
@@ -89,15 +85,13 @@ export const projects = [
     tags: ["Python", "OCR", "NLP", "Transformers", "Flask"],
     github: "https://github.com/codeby-vicky/DWIE-AI-Web-and-Doc-Intelligence-Engine",
     live: "",
-    featured: false,
+    featured: true,
   },
   {
     id: "sentineleye-ai",
     name: "SentinelEye AI",
     badge: "Computer Vision · Privacy",
-    icon: "fa-solid fa-eye",
-    accent: "amber",
-    category: "personal",
+    categories: ["AI & ML"],
     description:
       "Desktop privacy-protection system using real-time face recognition and object detection, with OCR-based content detection and automated screen-blur alerts.",
     detail:
@@ -111,9 +105,7 @@ export const projects = [
     id: "gan-guard",
     name: "GAN Guard",
     badge: "ML · Anomaly Detection",
-    icon: "fa-solid fa-shield-halved",
-    accent: "teal",
-    category: "personal",
+    categories: ["AI & ML"],
     description:
       "Machine learning system that automatically detects unusual or anomalous activity in surveillance footage.",
     detail:
@@ -127,9 +119,7 @@ export const projects = [
     id: "smart-inventory",
     name: "SmartInventory",
     badge: "Android · Mobile",
-    icon: "fa-brands fa-android",
-    accent: "teal",
-    category: "personal",
+    categories: ["Mobile"],
     description:
       "Mobile inventory management application that helps track, organize, and manage stock records directly from an Android device.",
     detail:
