@@ -1,48 +1,40 @@
-export default function ProjectCard({ project }) {
+import { ArrowUpRight, ArrowRight, Github } from "lucide-react";
+import ProjectArt from "./ProjectArt";
+import { Tags } from "./Section";
+export default function ProjectCard({ project: p, onSelect }) {
   return (
-    <div className={`project-card panel ${project.featured ? "project-card--featured" : ""}`}>
-      <div className="project-card__top">
-        <div className={`project-card__icon project-card__icon--${project.accent}`}>
-          <i className={project.icon}></i>
-        </div>
-        {project.live && <span className="project-card__live-dot" title="Live"></span>}
-      </div>
-
-      <span className="project-card__badge">{project.badge}</span>
-      <h3 className="project-card__title">{project.name}</h3>
-      <p className="project-card__desc">{project.description}</p>
-      <p className="project-card__detail">{project.detail}</p>
-
-      <div className="project-card__tags">
-        {project.tags.map((t) => (
-          <span className="tag" key={t}>
-            {t}
-          </span>
+    <article className={p.featured ? "project panel" : "archive-item"}>
+      {p.featured &&
+        (p.image ? (
+          <img src={p.image} loading="lazy" alt={p.name + " screenshot"} />
+        ) : (
+          <ProjectArt id={p.id} />
         ))}
-      </div>
-
-      <div className="project-card__actions">
-        {project.live && (
-          <a
-            href={project.live}
-            target="_blank"
-            rel="noopener"
-            className="btn btn-primary project-card__live"
-          >
-            <i className="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-          </a>
-        )}
-        {project.github && (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener"
-            className="btn btn-outline project-card__code"
-          >
-            <i className="fa-brands fa-github"></i> Code
-          </a>
+      <div className="project-info">
+        <span className="mono">{p.badge}</span>
+        <h3>{p.name}</h3>
+        {p.featured && (
+          <>
+            <p>{p.description}</p>
+            <Tags items={p.tags.slice(0, 4)} />
+          </>
         )}
       </div>
-    </div>
+      <div className="project-actions">
+        <button aria-label={"View details for " + p.name} aria-haspopup="dialog" onClick={onSelect}>
+          View details <ArrowRight />
+        </button>
+        {p.github && (
+          <a href={p.github} target="_blank" rel="noopener">
+            <Github /> GitHub
+          </a>
+        )}
+        {p.live && (
+          <a href={p.live} target="_blank" rel="noopener">
+            Render demo <ArrowUpRight />
+          </a>
+        )}
+      </div>
+    </article>
   );
 }

@@ -1,101 +1,29 @@
-.skills__grid {
+.skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin-bottom: 24px;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 6%;
 }
-
-.skill-card {
-  padding: 26px 24px;
+.skills-grid > div {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
 }
-
-.skill-card__header {
+.skills-grid h3 {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 20px;
+  font-size: 1.2rem;
+  margin-bottom: 16px;
 }
-.skill-card__header h3 {
-  font-size: 1rem;
+.skills-grid svg {
+  color: var(--accent);
 }
-.skill-card__icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+.skills-grid small {
+  font: 0.75rem var(--mono);
+  color: var(--cyan);
+  letter-spacing: 0;
 }
-.skill-card__icon--amber {
-  background: var(--amber-soft);
-  color: var(--amber);
-}
-.skill-card__icon--teal {
-  background: var(--teal-soft);
-  color: var(--teal);
-}
-
-.skill-bar {
-  margin-bottom: 14px;
-}
-.skill-bar:last-child {
-  margin-bottom: 0;
-}
-.skill-bar__info {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.86rem;
-  margin-bottom: 6px;
-  color: var(--text-muted);
-}
-.skill-bar__pct {
-  font-family: var(--font-mono);
-  color: var(--text-faint);
-}
-.skill-bar__track {
-  height: 5px;
-  background: var(--surface-2);
-  border-radius: 3px;
-  overflow: hidden;
-}
-.skill-bar__fill {
-  height: 100%;
-  border-radius: 3px;
-}
-.skill-bar__fill--amber {
-  background: var(--amber);
-}
-.skill-bar__fill--teal {
-  background: var(--teal);
-}
-
-.skills__tools {
-  padding: 24px 26px;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  flex-wrap: wrap;
-}
-.skills__tools h3 {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-weight: 500;
-}
-.skills__tools-chips {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-@media (max-width: 900px) {
-  .skills__grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-@media (max-width: 600px) {
-  .skills__grid {
+@media (max-width: 760px) {
+  .skills-grid {
     grid-template-columns: 1fr;
   }
 }

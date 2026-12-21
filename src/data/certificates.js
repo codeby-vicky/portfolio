@@ -9,10 +9,7 @@ export const certificates = [
     issuerNote: "Verified digital credential via Credly",
     date: "Jul 2026",
     image: "/certificates/ai-literacy.jpg",
-    icon: "fa-solid fa-brain",
-    accent: "teal",
-    brief:
-      "Foundation in AI, Machine Learning, Generative AI, and Responsible AI principles.",
+    brief: "Foundation in AI, Machine Learning, Generative AI, and Responsible AI principles.",
     overview:
       "Completed IBM SkillsBuild's AI Literacy learning program, gaining a strong foundation in Artificial Intelligence concepts, Machine Learning basics, Generative AI, Responsible AI, and practical AI applications.",
     skills: [
@@ -36,7 +33,14 @@ export const certificates = [
       "Understood ethical AI principles including transparency, fairness, robustness, privacy, and explainability.",
       "Explored AI applications across healthcare, finance, manufacturing, education, and software development.",
     ],
-    technologies: ["Artificial Intelligence", "Machine Learning", "Deep Learning", "Natural Language Processing", "Computer Vision", "Generative AI"],
+    technologies: [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Deep Learning",
+      "Natural Language Processing",
+      "Computer Vision",
+      "Generative AI",
+    ],
   },
   {
     id: "critical-thinking",
@@ -44,10 +48,7 @@ export const certificates = [
     issuer: "HP LIFE / HP Foundation",
     date: "Feb 2026",
     image: "/certificates/critical-thinking.jpg",
-    icon: "fa-solid fa-magnifying-glass",
-    accent: "amber",
-    brief:
-      "Evaluating AI-generated information, spotting bias, and making informed decisions.",
+    brief: "Evaluating AI-generated information, spotting bias, and making informed decisions.",
     overview:
       "Completed HP LIFE's Critical Thinking in the AI Era, focusing on evaluating AI-generated information, identifying bias, making informed decisions, and using AI responsibly.",
     skills: [
@@ -76,10 +77,7 @@ export const certificates = [
     issuerNote: "Course offered by Intel Technology India Pvt. Ltd.",
     date: "Nov 2025",
     image: "/certificates/ai-entrepreneurship.jpg",
-    icon: "fa-solid fa-lightbulb",
-    accent: "teal",
-    brief:
-      "Applying AI to innovation, entrepreneurship, and business problem-solving.",
+    brief: "Applying AI to innovation, entrepreneurship, and business problem-solving.",
     overview:
       "Completed the AI for Entrepreneurship course focused on applying Artificial Intelligence to innovation, entrepreneurship, and business problem-solving.",
     skills: [
@@ -106,10 +104,7 @@ export const certificates = [
     issuerNote: "09 Jun 2025 – 27 Jun 2025 · Project: FormGen Pro",
     date: "Jun 2025",
     image: "/certificates/fullstack-internship.jpg",
-    icon: "fa-solid fa-laptop-code",
-    accent: "amber",
-    brief:
-      "Full-stack AI-assisted web app development, building FormGen Pro end to end.",
+    brief: "Full-stack AI-assisted web app development, building FormGen Pro end to end.",
     overview:
       "Completed a Full Stack Development internship focused on building AI-assisted web applications using Python while strengthening software engineering and problem-solving skills.",
     skills: [
@@ -131,7 +126,14 @@ export const certificates = [
       "Learned project planning and software engineering workflows.",
       "Applied SDLC concepts in a practical project.",
     ],
-    technologies: ["Python", "HTML", "CSS", "JavaScript", "Database Concepts", "AI-assisted Development"],
+    technologies: [
+      "Python",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Database Concepts",
+      "AI-assisted Development",
+    ],
   },
   {
     id: "web-development",
@@ -140,10 +142,7 @@ export const certificates = [
     issuerNote: "2-month course",
     date: "2025",
     image: "/certificates/web-development.jpg",
-    icon: "fa-solid fa-globe",
-    accent: "teal",
-    brief:
-      "Responsive web development fundamentals — layout, styling, and UI basics.",
+    brief: "Responsive web development fundamentals — layout, styling, and UI basics.",
     overview:
       "Successfully completed a 2-month Web Development course focused on developing responsive web applications and strengthening front-end development skills.",
     skills: [
@@ -169,10 +168,7 @@ export const certificates = [
     issuer: "Udemy",
     date: "Dec 2025",
     image: "/certificates/mastering-genai.jpg",
-    icon: "fa-solid fa-wand-magic-sparkles",
-    accent: "amber",
-    brief:
-      "How LLMs work and how to apply Generative AI in development and productivity.",
+    brief: "How LLMs work and how to apply Generative AI in development and productivity.",
     overview:
       "Completed an introductory course on Generative AI, exploring how Large Language Models (LLMs) work and how Generative AI can be used in software development and productivity.",
     skills: [

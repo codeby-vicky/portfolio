@@ -1,99 +1,60 @@
-# Vignesh M N — Portfolio (React)
+# Vignesh M N | Portfolio
 
-Rebuilt from the original vanilla HTML/CSS/JS site into a React (Vite, JavaScript)
-application with a redesigned "terminal / compiler" theme.
+This React portfolio introduces Vignesh’s work as an Associate Software Developer in Chennai. It covers Sage X3 ERP training, professional experience, eight engineering projects, education and six certifications. [Production site](https://vignesh-m-n-portfolio.vercel.app/)
 
-## Run locally
+![Desktop portfolio with the terminal and Midnight Indigo theme](docs/home.webp)
 
-```bash
-npm install
-npm run dev
+[Mobile layout](docs/mobile.webp) · [Light theme](docs/light.webp)
+
+## Local development
+
+Use Node.js 22.12+ or a newer supported LTS and npm. Vite 7 also accepts Node 20.19+ on the 20.x line. Run these commands in PowerShell from the folder containing `package.json`.
+
+```powershell
+npm.cmd ci
+npm.cmd run dev
 ```
 
-Then open the local URL Vite prints (usually http://localhost:5173).
+Open the URL Vite prints, usually http://localhost:5173/. In a second terminal, run the checks and serve the production bundle.
 
-## Build for production
-
-```bash
-npm run build
+```powershell
+npm.cmd run lint
+npm.cmd run build
+npm.cmd run preview
 ```
 
-Output goes to `dist/` — deploy that folder to Netlify, Vercel, GitHub Pages, etc.
+The preview usually runs on http://localhost:4173/. On macOS or Linux use `npm` in place of `npm.cmd`. No API keys or server-side application are needed. The form opens an editable Gmail draft or a mailto link. The visitor sends it from their email client.
 
-## What changed from the original site
+## Structure and dependencies
 
-- **Framework**: rewritten from vanilla JS into React (JSX components, Vite build).
-- **Theme**: replaced the dark cyan/purple "AI SaaS" look with a terminal/compiler
-  aesthetic — typed-REPL hero, shell-prompt section labels, amber/teal accent colors,
-  Space Grotesk + IBM Plex Sans + IBM Plex Mono typography.
-- **Corrected facts**: CGPA fixed to 9.02 (was showing 9.08); removed "final-year"
-  language since all 8 semesters are complete; removed an unconfirmed "C#" skill entry.
-- **Added projects**: Nexora and SentinelEye AI, which existed in the resume/LinkedIn
-  work but were missing from the original portfolio site.
-- **Experience section**: now includes the Ollama/local-LLM chatbot detail for
-  FormGen PRO.
-- **Contact form**: rebuilt to use a `mailto:` submit — no external API key required.
+React 19 uses JavaScript, Vite 7 and component CSS. Fontsource packages provide local Space Grotesk, Inter and IBM Plex Mono fonts. Lucide provides SVG icons. Oxlint checks the source.
 
-## Latest round of updates (this round)
-
-- **Accent color reworked** — the orange/amber accent has been replaced site-wide
-  with a more professional indigo-blue tone. This was a single CSS variable change
-  in `src/index.css` (`--amber`, `--amber-soft`, `--amber-line`), so every button,
-  tag, heading accent, and icon that used it updated automatically. The teal
-  accent is unchanged.
-- **MedFlow AI removed** — from the portfolio and from the project list entirely
-  (the naming conflict with "MedTow AI" was never resolved, so it's no longer
-  carried forward).
-- **Real GitHub repo links fixed** — Nexora and SentinelEye AI now link to their
-  actual repos instead of the GitHub profile placeholder:
-  `github.com/codeby-vicky/Nexora` and `github.com/codeby-vicky/sentineleye-AI`.
-- **Resume button added to Hero** — "View Resume" opens `/resume.pdf` in a new tab,
-  plus a download icon button. The uploaded resume (`vignesh_sde-ai.pdf`) is now
-  bundled at `public/resume.pdf` — swap that file whenever the resume is updated.
-- **Profile photo replaced** — the new professional portrait is now used in the
-  About section (`public/profile.jpg`).
-- **Contact reliability fix** — the contact form now opens Gmail's web compose
-  window directly (works even without a configured default mail app), with a
-  plain `mailto:` link kept as a fallback. Added a "Copy email" button next to
-  the email address too.
-- **Certificates section rebuilt** — cards are now clickable: each opens a modal
-  showing the actual certificate image, an overview, skills acquired, key
-  learning outcomes, and technologies covered. All 6 completed certifications
-  are included with their real certificate images in `public/certificates/`:
-  AI Literacy (IBM SkillsBuild), Critical Thinking in the AI Era (HP LIFE),
-  AI for Entrepreneurship (Skill India/Intel), Full Stack Development Internship
-  (Approtech), Web Development (EdiGlobe), and Mastering Generative AI (Udemy).
-
-## Previous round
-
-- About Me rewritten in first person; "(Learning)" labels removed from React.js;
-  projects split into Professional/Personal groups with a Live Demo button slot;
-  logo renamed to `vignesh.portfolio`.
-
-## Known open items (need your confirmation)
-
-1. **"MedFlow AI" vs "MedTow AI"** — kept the original site's name ("MedFlow AI");
-   a LinkedIn screenshot earlier referred to it as "MedTow AI." Confirm which is correct.
-2. **GitHub links for Nexora and SentinelEye AI** — no confirmed repo URLs were
-   available, so both currently link to the GitHub profile instead of a specific repo.
-   Update `src/data/projects.js` with the real repo URLs once available.
-3. **Live demo URLs** — needed for Nexora, HeisenParser, and FormGen PRO to make the
-   new Live Demo button appear.
-4. **In-progress certifications** — name any you're currently pursuing and I'll add
-   them as distinct cards.
-
-## Project structure
-
-```
+```text
+index.html             Theme initialization and app entry
+vite.config.js         Build and static SEO tags from the profile
+public/                Portrait, original assets, mark, résumé and certificates
 src/
-  App.jsx              — composes all sections
-  index.css            — design tokens + global styles
-  data/
-    projects.js         — all project content (category + live fields)
-    skills.js           — skills + tools content
-    certificates.js      — certifications content
-  components/
-    Navbar, Hero, About, Skills, Projects, ProjectCard,
-    Experience, Education, Certificates, Contact, Footer, BackToTop
-    (each with a co-located .css file)
+  main.jsx             React StrictMode and error boundary
+  App.jsx              Page order
+  index.css            Theme tokens, type, spacing and shared styles
+  components/          Page sections, shared dialog, SVG artwork and CSS
+  data/                Profile, projects, ERP, skills and certificates
+  utils/email.js       Gmail compose URL generation
 ```
+
+## Updating content
+
+- **Employment and contact** — Edit `src/data/profile.js`. Leave `employmentStart` empty for “Current Position”. Once verified, enter the month and year. Review the introduction, focus and About narrative when changing roles. Restart Vite after editing metadata and rebuild before deployment.
+- **Projects** — Add a unique record to `src/data/projects.js`. Use `featured: true` for selected work and `false` for the archive. Include the description, technical details, tags, categories and verified links. Add a personal contribution for featured projects. Supply `image` as a public path or add a matching diagram to `ProjectArt.jsx`. Leave missing links empty. Filters use the featured categories.
+- **ERP** — In `src/data/erp.js`, move a confirmed topic out of the hidden list and add a record such as `{name: "Tables", status: "learning"}` to its group. Supported visible states are `learning`, `practised`, `handsOn` and `implemented`. Unrecognized and hidden states stay off the page.
+- **Case studies** — Add a record to `caseStudies` with `title`, `requirement`, `problem`, `approach`, `implementation`, `technologies` (array), `result`, `learning`, optional `screenshot` path and `published`. Replace any matching draft title. Publish only verified, public-safe work with `published: true`. Future articles use the same flag with `title` and `href`. Source files and compiled bundles can be inspected. Keep confidential drafts, credentials, company code, customer data and internal screenshots out of the repository.
+- **Skills** — Edit the grouped lists and icons in `src/data/skills.js`. Set `learning: true` for a group in progress.
+- **Résumé** — Replace `public/resume.pdf` with a verified PDF. If its path changes, update `profile.resume`. Check both the preview and downloaded file.
+- **Certificates** — Put the image in `public/certificates/` and add a record to `src/data/certificates.js` using a unique ID and a path starting with `/certificates/`. Supply accurate issuer, dates, summary, outcomes, skills and technologies.
+- **Theme** — Update the dark and light custom properties in `src/index.css`. Dark is the default. The theme button saves the choice under `theme` in localStorage where available. Motion uses CSS and respects reduced motion.
+
+## Release checks and Vercel
+
+Check the mobile menu, section anchors, keyboard focus, filters, project dialogs, all certificate images, Escape, theme persistence and both résumé actions. Inspect draft links without sending mail. Check narrow phones through large desktops for overflow, including both themes.
+
+For a connected Vercel project, push a development branch and review the generated preview. For a new project, import the GitHub repository, select Vite, use the folder containing `package.json` as the root, build with `npm run build` and serve `dist`. Keep `main` as the production branch. Review the pull request and preview before approving a production release. Update `profile.site` if the canonical production domain changes.

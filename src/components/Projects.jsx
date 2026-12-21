@@ -1,64 +1,67 @@
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
+import Section, { Tags } from "./Section";
+import Dialog from "./Dialog";
 import ProjectCard from "./ProjectCard";
 import { projects } from "../data/projects";
 import "./Projects.css";
 
-export default function Projects() {
-  const professional = projects.filter((p) => p.category === "professional");
-  const personal = projects.filter((p) => p.category === "personal");
-
+export default function Projects({ archive = false }) {
+  const [filter, setFilter] = useState("All");
+  const [selected, select] = useState(null);
+  const group = projects.filter((p) => p.featured !== archive);
+  const filters = ["All", ...new Set(group.flatMap((p) => p.categories))];
+  const visible = group.filter((p) => filter === "All" || p.categories.includes(filter));
   return (
-    <section id="projects" className="section projects">
-      <div className="container">
-        <Reveal>
-          <div className="section-header">
-            <p className="eyebrow">Projects</p>
-            <h2 className="section-title">
-              Featured <span className="accent">work</span>
-            </h2>
-            <p className="section-sub">
-              A selection of self-built systems spanning backend engineering,
-              applied AI, and developer tooling.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="projects__group">
-          <Reveal>
-            <div className="projects__group-header">
-              <span className="projects__group-title">
-                <span className="accent">01</span> Professional Projects
-              </span>
-              <span className="projects__group-sub">production-grade, fresher-portfolio flagships</span>
-            </div>
-          </Reveal>
-          <div className="projects__grid">
-            {professional.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 3) * 70}>
-                <ProjectCard project={p} />
-              </Reveal>
-            ))}
-          </div>
+    <Section
+      number={archive ? "06" : "03"}
+      id={archive ? "archive" : "projects"}
+      title={archive ? "Project archive" : "Selected engineering projects"}
+    >
+      {!archive && (
+        <div className="filters" role="group" aria-label="Filter selected projects">
+          {filters.map((f) => (
+            <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>
+              {f}
+            </button>
+          ))}
+          <a href="#archive">Project archive ↓</a>
         </div>
-
-        <div className="projects__group">
-          <Reveal>
-            <div className="projects__group-header">
-              <span className="projects__group-title">
-                <span className="accent">02</span> Personal Projects
-              </span>
-              <span className="projects__group-sub">independent builds &amp; experiments</span>
-            </div>
+      )}
+      <div className={archive ? "archive" : "project-grid"}>
+        {visible.map((p) => (
+          <Reveal key={p.id}>
+            <ProjectCard project={p} onSelect={() => select(p)} />
           </Reveal>
-          <div className="projects__grid">
-            {personal.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 3) * 70}>
-                <ProjectCard project={p} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
-    </section>
+      {selected && (
+        <Dialog onClose={() => select(null)}>
+          <span className="mono">{selected.badge}</span>
+          <h2 id="dialog-title">{selected.name}</h2>
+          <p>{selected.description}</p>
+          <h3>Problem and approach</h3>
+          <p>{selected.detail}</p>
+          {selected.contribution && (
+            <>
+              <h3>My contribution</h3>
+              <p>{selected.contribution}</p>
+            </>
+          )}
+          <Tags items={selected.tags} />
+          {selected.github && (
+            <a className="btn" href={selected.github} target="_blank" rel="noopener">
+              View on GitHub <ArrowUpRight />
+            </a>
+          )}
+          {selected.live && (
+            <a className="btn" href={selected.live} target="_blank" rel="noopener">
+              Render demo <ArrowUpRight />
+            </a>
+          )}
+        </Dialog>
+      )}
+    </Section>
   );
 }
