@@ -131,3 +131,33 @@ a.contact__value:hover {
     grid-template-columns: 1fr;
   }
 }
+
+.contact__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.contact__icon {
+  flex-shrink: 0;
+}
+
+.contact__copy-btn {
+  position: static;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  gap: 6px;
+  margin: 7px 0 0;
+  padding: 4px 0;
+  line-height: 1.4;
+}
+
+.contact__value {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.contact__item > div {
+  min-width: 0;
+}

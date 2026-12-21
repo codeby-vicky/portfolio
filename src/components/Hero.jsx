@@ -1,147 +1,110 @@
-import { useEffect, useRef, useState } from "react";
+import { profile } from "../data/profile";
 import { gmailComposeUrl } from "../utils/email";
+import FlowLines from "./FlowLines";
 import "./Hero.css";
 
-const LINES = [
-  { prompt: "whoami", output: "Vignesh M N — Full Stack Developer & AI Engineer" },
-  { prompt: "cat focus.txt", output: "Java · Spring Boot · Python · REST APIs · Generative AI" },
-  { prompt: "status --current", output: "B.Tech IT Graduate, 2026 · Chennai, India" },
-];
-
 export default function Hero() {
-  const [rendered, setRendered] = useState([]);
-  const [showCursor, setShowCursor] = useState(true);
-  const started = useRef(false);
-
-  useEffect(() => {
-    if (started.current) return;
-    started.current = true;
-
-    let lineIndex = 0;
-    let charIndex = 0;
-    let mode = "prompt"; // "prompt" -> typing the "$ command", then "output" reveal
-    const draft = [];
-
-    const tick = () => {
-      if (lineIndex >= LINES.length) return;
-      const current = LINES[lineIndex];
-
-      if (mode === "prompt") {
-        charIndex++;
-        const partial = current.prompt.slice(0, charIndex);
-        const next = [...draft, { prompt: partial, output: null }];
-        setRendered(next);
-        if (charIndex >= current.prompt.length) {
-          mode = "pause";
-          setTimeout(tick, 260);
-        } else {
-          setTimeout(tick, 34);
-        }
-        return;
-      }
-
-      if (mode === "pause") {
-        draft.push({ prompt: current.prompt, output: current.output });
-        setRendered([...draft]);
-        mode = "next";
-        setTimeout(tick, 380);
-        return;
-      }
-
-      if (mode === "next") {
-        lineIndex++;
-        charIndex = 0;
-        mode = "prompt";
-        if (lineIndex < LINES.length) setTimeout(tick, 200);
-        return;
-      }
-    };
-
-    tick();
-
-    const blink = setInterval(() => setShowCursor((c) => !c), 530);
-    return () => clearInterval(blink);
-  }, []);
-
   return (
     <section id="home" className="hero">
+      <FlowLines />
+
       <div className="container hero__grid">
         <div className="hero__left">
-          <p className="hero__kicker">// available for full-time roles, 2026</p>
-          <h1 className="hero__title">
-            Building software
-            <br />
-            that thinks<span className="hero__title-dot">.</span>
-          </h1>
-          <p className="hero__summary">
-            B.Tech Information Technology graduate specializing in backend
-            engineering, AI-driven applications, and full-stack development —
-            currently expanding into React for end-to-end product work.
+          <p className="hero__kicker">
+            <span className="v2-status" />
+            {profile.location}
           </p>
+
+          <h1 className="hero__title">
+            {profile.name}
+            <span className="hero__title-dot">.</span>
+          </h1>
+
+          <p className="v2-role">{profile.role}</p>
+
+          <p className="v2-company">{profile.company}</p>
+
+          <p className="hero__summary">{profile.summary}</p>
 
           <div className="hero__actions">
             <a href="#projects" className="btn btn-primary">
-              <i className="fa-solid fa-terminal"></i> view_projects()
+              View work <i className="fa-solid fa-arrow-up-right-from-square" />
             </a>
-            <a href="/resume.pdf" target="_blank" rel="noopener" className="btn btn-outline">
-              <i className="fa-solid fa-file-lines"></i> View Resume
-            </a>
+
             <a
               href="/resume.pdf"
-              download="Vignesh_MN_Resume.pdf"
-              className="btn btn-outline hero__resume-download"
-              aria-label="Download resume as PDF"
-              title="Download resume as PDF"
+              target="_blank"
+              rel="noopener"
+              className="btn btn-outline"
             >
-              <i className="fa-solid fa-download"></i>
-            </a>
-            <a href="#contact" className="btn btn-outline">
-              <i className="fa-solid fa-envelope"></i> contact_me()
+              <i className="fa-solid fa-file-lines" />
+              View résumé
             </a>
           </div>
 
-          <div className="hero__socials">
-            <a href="https://github.com/codeby-vicky" target="_blank" rel="noopener" aria-label="GitHub">
-              <i className="fa-brands fa-github"></i>
+          <div className="hero__socials profile-socials">
+            <a href={profile.github} target="_blank" rel="noopener">
+              <i className="fa-brands fa-github" />
+              GitHub
             </a>
-            <a href="https://www.linkedin.com/in/vignesh-m-n-2k4" target="_blank" rel="noopener" aria-label="LinkedIn">
-              <i className="fa-brands fa-linkedin-in"></i>
+
+            <a href={profile.linkedin} target="_blank" rel="noopener">
+              <i className="fa-brands fa-linkedin" />
+              LinkedIn
             </a>
-            <a href={gmailComposeUrl()} target="_blank" rel="noopener" aria-label="Email">
-              <i className="fa-solid fa-envelope"></i>
+
+            <a href={gmailComposeUrl()} target="_blank" rel="noopener">
+              <i className="fa-solid fa-envelope" />
+              Email
+            </a>
+
+            <a href="#contact">
+              <i className="fa-regular fa-comment" />
+              Contact
             </a>
           </div>
         </div>
 
         <div className="hero__right">
-          <div className="terminal">
-            <div className="terminal__bar">
-              <span className="terminal__dot terminal__dot--red"></span>
-              <span className="terminal__dot terminal__dot--yellow"></span>
-              <span className="terminal__dot terminal__dot--green"></span>
-              <span className="terminal__bar-title">vignesh@portfolio: ~</span>
+          <div className="professional-card">
+            <div className="professional-card__heading">
+              <span className="v2-status" />
+              Current position
             </div>
-            <div className="terminal__body">
-              {rendered.map((line, i) => (
-                <div className="terminal__line" key={i}>
-                  <div className="terminal__row">
-                    <span className="terminal__prompt-mark">$</span>
-                    <span className="terminal__prompt">{line.prompt}</span>
-                    {i === rendered.length - 1 && line.output === null && (
-                      <span className={`terminal__cursor ${showCursor ? "is-on" : ""}`}>▌</span>
-                    )}
-                  </div>
-                  {line.output && <div className="terminal__output">{line.output}</div>}
-                </div>
-              ))}
-              {rendered.length === LINES.length &&
-                rendered[rendered.length - 1]?.output && (
-                  <div className="terminal__row">
-                    <span className="terminal__prompt-mark">$</span>
-                    <span className={`terminal__cursor ${showCursor ? "is-on" : ""}`}>▌</span>
-                  </div>
-                )}
+
+            <h2>{profile.role}</h2>
+
+            <p className="professional-card__company">
+              {profile.company}
+            </p>
+
+            <div className="professional-card__row">
+              <i className="fa-solid fa-building" />
+              <div>
+                <small>Work location</small>
+                <p>{profile.workLocation}</p>
+              </div>
             </div>
+
+            <div className="professional-card__row">
+              <i className="fa-solid fa-layer-group" />
+              <div>
+                <small>Current focus</small>
+                <p>{profile.focus}</p>
+              </div>
+            </div>
+
+            <div className="professional-card__row">
+              <i className="fa-solid fa-code" />
+              <div>
+                <small>Technical background</small>
+                <p>Full Stack · Applied AI</p>
+              </div>
+            </div>
+
+            <a href="#experience" className="professional-card__link">
+              View experience <i className="fa-solid fa-arrow-right" />
+            </a>
           </div>
         </div>
       </div>

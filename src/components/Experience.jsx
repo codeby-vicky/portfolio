@@ -1,75 +1,80 @@
+import { profile } from "../data/profile";
 import Reveal from "./Reveal";
 import "./Experience.css";
-
-const CONTRIBUTIONS = [
-  {
-    icon: "fa-solid fa-robot",
-    title: "Chatbot & LLM Integration",
-    text: "Built a chatbot-based form generator that converts natural language input into structured digital forms, integrating a local LLM via Ollama.",
-  },
-  {
-    icon: "fa-solid fa-server",
-    title: "Backend Implementation",
-    text: "Designed and implemented REST API endpoints using Python and Flask, with CRUD operations and SQL/SQLite integration.",
-  },
-  {
-    icon: "fa-solid fa-vial",
-    title: "Debugging & Validation",
-    text: "Participated in debugging, testing, and validation activities, following structured SDLC practices to improve reliability.",
-  },
-  {
-    icon: "fa-solid fa-people-arrows",
-    title: "Team Collaboration",
-    text: "Coordinated with the development team throughout implementation, communicating status and confirming requirements.",
-  },
-];
 
 export default function Experience() {
   return (
     <section id="experience" className="section experience">
       <div className="container">
-        <Reveal>
-          <div className="section-header">
-            <p className="eyebrow">Experience</p>
-            <h2 className="section-title">
-              Work <span className="accent">experience</span>
-            </h2>
+        <Reveal className="section-header">
+          <p className="eyebrow">Career</p>
+
+          <h2 className="section-title">
+            Professional <span className="accent">experience</span>
+          </h2>
+        </Reveal>
+
+        <Reveal className="exp-card panel v2-current">
+          <p className="eyebrow">
+            <span className="v2-status" />
+            Current position · {profile.start}
+          </p>
+
+          <h3>{profile.role}</h3>
+
+          <p className="v2-company">{profile.company}</p>
+
+          <p className="exp-card__period">
+            <i className="fa-regular fa-calendar" aria-hidden="true" />
+            {profile.start}
+          </p>
+
+          <p className="exp-card__desc">
+            Currently developing practical knowledge of Sage X3 ERP,
+            enterprise application customization and business
+            processes through professional training.
+          </p>
+
+          <div className="v2-tags">
+            {[
+              "Sage X3 ERP",
+              "ERP Customization",
+              "Business Processes",
+            ].map((skill) => (
+              <span className="tag" key={skill}>{skill}</span>
+            ))}
           </div>
         </Reveal>
 
         <Reveal className="exp-card panel">
-          <div className="exp-card__header">
-            <div className="exp-card__icon">
-              <i className="fa-solid fa-briefcase"></i>
-            </div>
-            <div>
-              <h3>Full-Stack Python Intern</h3>
-              <div className="exp-card__company">
-                <i className="fa-solid fa-building"></i> Approtech R&amp;D Solutions Pvt. Ltd.
-              </div>
-              <div className="exp-card__period">
-                <i className="fa-regular fa-calendar"></i> May 2025 – June 2025
-              </div>
-            </div>
-          </div>
+          <p className="eyebrow">Previous experience</p>
 
-          <p className="exp-card__desc">
-            Worked on FormGen PRO, an AI-powered form generation platform —
-            building the backend in Python and Flask, then extending it with a
-            chatbot-based form generator using a local LLM via Ollama.
+          <h3>Full-Stack Python Intern</h3>
+
+          <p className="v2-company">
+            Approtech R&D Solutions Pvt. Ltd.
           </p>
 
-          <div className="exp-card__grid">
-            {CONTRIBUTIONS.map((c) => (
-              <div className="exp-contrib" key={c.title}>
-                <div className="exp-contrib__icon">
-                  <i className={c.icon}></i>
-                </div>
-                <div>
-                  <h4>{c.title}</h4>
-                  <p>{c.text}</p>
-                </div>
-              </div>
+          <p className="exp-card__period">
+            <i className="fa-regular fa-calendar" aria-hidden="true" />
+            <span>May 2025 – June 2025</span>
+          </p>
+
+          <p className="exp-card__desc">
+            Developed backend features for FormGen PRO using Python
+            and Flask. Integrated a local LLM through Ollama to
+            generate digital forms from natural language.
+          </p>
+
+          <div className="v2-tags">
+            {[
+              "Python",
+              "Flask",
+              "REST APIs",
+              "Ollama",
+              "SQLite",
+            ].map((skill) => (
+              <span className="tag" key={skill}>{skill}</span>
             ))}
           </div>
         </Reveal>

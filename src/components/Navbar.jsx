@@ -1,82 +1,77 @@
 import { useEffect, useState } from "react";
-import { gmailComposeUrl } from "../utils/email";
+import ThemeToggle from "./ThemeToggle";
 import "./Navbar.css";
 
-const LINKS = [
-  { href: "#home", label: "home" },
-  { href: "#about", label: "about" },
-  { href: "#projects", label: "projects" },
-  { href: "#experience", label: "experience" },
-  { href: "#education", label: "education" },
-  { href: "#certificates", label: "certificates" },
-  { href: "#contact", label: "contact" },
-];
+const links = ["experience", "projects", "skills", "contact"];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("home");
+  const [current, setCurrent] = useState("home");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    function trackSection() {
+      const active = links
+        .map((id) => document.getElementById(id))
+        .filter(Boolean)
+        .filter((el) => el.getBoundingClientRect().top < window.innerHeight * 0.38)
+        .pop();
 
-  useEffect(() => {
-    const sections = LINKS.map((l) => document.getElementById(l.href.slice(1))).filter(Boolean);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-40% 0px -50% 0px" }
-    );
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
+      setCurrent(active?.id || "home");
+    }
+
+    trackSection();
+    window.addEventListener("scroll", trackSection, { passive: true });
+
+    return () => window.removeEventListener("scroll", trackSection);
   }, []);
 
   return (
-    <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
+    <nav className="navbar navbar--scrolled" aria-label="Main navigation">
       <div className="container navbar__inner">
-        <a href="#home" className="navbar__logo">
+        <a href="#home" className="navbar__logo" onClick={() => setOpen(false)}>
           <span className="navbar__logo-name">vignesh</span>
           <span className="navbar__logo-ext">.portfolio</span>
         </a>
 
         <button
-          className={`navbar__hamburger ${open ? "is-open" : ""}`}
-          onClick={() => setOpen((o) => !o)}
-          aria-label="Toggle menu"
+          type="button"
+          className={"navbar__hamburger" + (open ? " is-open" : "")}
+          aria-label="Toggle navigation"
           aria-expanded={open}
+          aria-controls="main-links"
+          onClick={() => setOpen(!open)}
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          <span />
+          <span />
+          <span />
         </button>
 
-        <ul className={`navbar__links ${open ? "is-open" : ""}`}>
-          {LINKS.map((link) => (
-            <li key={link.href}>
+        <ul
+          id="main-links"
+          className={"navbar__links" + (open ? " is-open" : "")}
+        >
+          {links.map((id) => (
+            <li key={id}>
               <a
-                href={link.href}
-                className={active === link.href.slice(1) ? "is-active" : ""}
+                href={`#${id}`}
+                className={current === id ? "is-active" : ""}
                 onClick={() => setOpen(false)}
               >
-                {link.label}
+                {id[0].toUpperCase() + id.slice(1)}
               </a>
             </li>
           ))}
         </ul>
 
+        <ThemeToggle />
+
         <a
-          href={gmailComposeUrl({ subject: "Let's talk — portfolio contact" })}
+          href="/resume.pdf"
           target="_blank"
-          rel="noopener"
-          className="btn btn-primary navbar__cta"
+          rel="noopener noreferrer"
+          className="btn btn-outline navbar__cta"
         >
-          hire_me()
+          Résumé ↗
         </a>
       </div>
     </nav>
